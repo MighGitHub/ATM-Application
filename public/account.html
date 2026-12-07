@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATM - Account</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Your account</h1>
+  <div id="message" role="status"></div>
+
+  <div id="content" hidden>
+    <div>Account <strong id="accountLabel"></strong></div>
+    <div>Balance</div>
+    <div id="balance"></div>
+
+    <label>Amount (R)
+      <input id="amount" type="number" min="0.01" step="0.01">
+    </label>
+    <button id="depositBtn">Deposit</button>
+    <button id="withdrawBtn">Withdraw</button>
+    <p><small>Withdrawals must be in multiples of R10.</small></p>
+
+    <button id="logoutBtn">Log-out</button>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    const session = getSession();
+    if (!session) location.replace("/");
+
+    function logout() {
+      clearSession();
+      location.replace("/");
+    }
+
+    // Load the balance; if the session is no longer valid (e.g. account got locked), go back to log in.
+    async function load() {
+      try {
+        const data = await api(`/accounts/${session.account}/balance`, { headers: { "X-PIN": session.pin } });
+        $("accountLabel").textContent = session.account;
+        $("balance").textContent = "R " + data.balance;
+        $("content").hidden = false;
+      } catch (err) {
+        clearSession();
+        show(err.message + " ", true);
+        const link = document.createElement("a");
+        link.href = "/";
+        link.textContent = "Back to log in";
+        $("message").append(link);
+      }
+    }
+
+    function transact(action) {
+      run(async () => {
+        const data = await api(`/accounts/${session.account}/${action}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-PIN": session.pin },
+          body: JSON.stringify({ amount: Number($("amount").value) })
+        });
+        $("amount").value = "";
+        $("balance").textContent = "R " + data.balance;
+        show(action === "deposit" ? "Deposit completed." : "Withdrawal completed.");
+      });
+    }
+
+    $("depositBtn").addEventListener("click", () => transact("deposit"));
+    $("withdrawBtn").addEventListener("click", () => transact("withdraw"));
+    $("logoutBtn").addEventListener("click", logout);
+    if (session) load();
+  </script>
+</body>
+</html>

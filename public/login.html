@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATM - Log-in</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Log-in</h1>
+  <div id="message" role="status"></div>
+
+  <form id="form">
+    <label>Account number
+      <input id="account" inputmode="numeric" maxlength="10" required autofocus>
+    </label>
+    <label>PIN
+      <input id="pin" type="password" inputmode="numeric" maxlength="4" required>
+    </label>
+    <button>Log-in</button>
+  </form>
+
+  <p>New customer? <a href="/register">Create an account</a></p>
+
+  <script src="/app.js"></script>
+  <script>
+    // Coming from the register page: show the new account number.
+    const params = new URLSearchParams(location.search);
+    if (params.get("account")) {
+      $("account").value = params.get("account");
+      $("pin").focus();
+      if (params.get("created")) {
+        show(`Account created. Your account number is ${params.get("account")} - write it down, then log in.`);
+      }
+    }
+
+    $("form").addEventListener("submit", e => {
+      e.preventDefault();
+      run(async () => {
+        const account = $("account").value.trim();
+        const pin = $("pin").value;
+        await api(`/accounts/${account}/balance`, { headers: { "X-PIN": pin } }); // checks the PIN
+        setSession({ account, pin });
+        location.href = "/account";
+      });
+    });
+  </script>
+</body>
+</html>
