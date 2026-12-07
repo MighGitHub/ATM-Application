@@ -1,0 +1,12 @@
+{
+  "name": "atm",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Simple ATM: one Node process, SQLite file database, plain HTML page.",
+  "main": "server.js",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  }
+}

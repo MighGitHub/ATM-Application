@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run ATM (opens browser)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.js",
+      "runtimeArgs": ["--disable-warning=ExperimentalWarning"],
+      "console": "internalConsole",
+      "serverReadyAction": {
+        "pattern": "ATM running at http://localhost:([0-9]+)",
+        "uriFormat": "http://localhost:%s",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "Run tests",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/test/atm.test.js",
+      "runtimeArgs": ["--disable-warning=ExperimentalWarning"],
+      "console": "internalConsole"
+    }
+  ]
+}

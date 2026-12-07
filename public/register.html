@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>ATM - Register</title>
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+    <body>
+        <h1>Create an account</h1>
+        <div id="message" role="status"></div>
+
+        <form id="form">
+            <label>Name <input id="name" required autofocus /></label>
+            <label>Email <input id="email" type="email" required /></label>
+            <label
+                >Choose a 4-digit PIN
+                <input id="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required />
+            </label>
+            <button>Create account</button>
+        </form>
+
+        <p>Already have an account? <a href="/">Log-in</a></p>
+
+        <script src="/app.js"></script>
+        <script>
+            $("form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                run(async () => {
+                    const customer = await api("/customers", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ name: $("name").value, email: $("email").value, pin: $("pin").value }),
+                    });
+                    location.href = `/login?account=${customer.account_number}&created=1`;
+                });
+            });
+        </script>
+    </body>
+</html>
