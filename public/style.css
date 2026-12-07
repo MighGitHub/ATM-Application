@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 body {
     font-family: system-ui, sans-serif;
     max-width: 380px;
@@ -49,3 +50,15 @@ button:disabled {
     font-weight: bold;
     margin: 4px 0 12px;
 }
+=======
+body { font-family: system-ui, sans-serif; max-width: 380px; margin: 40px auto; padding: 0 16px; color: #222; }
+h1 { font-size: 24px; }
+label { display: block; margin-top: 12px; }
+input { display: block; width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; font-size: 16px; }
+button { margin: 16px 8px 0 0; padding: 8px 14px; font-size: 16px; cursor: pointer; }
+button:disabled { cursor: wait; }
+#message { min-height: 1.4em; margin: 12px 0; padding: 8px; border-radius: 4px; }
+#message.ok { background: #e6f4ea; color: #14532d; }
+#message.err { background: #fde8e8; color: #7f1d1d; }
+#balance { font-size: 28px; font-weight: bold; margin: 4px 0 12px; }
+>>>>>>> 71f3593e585d7c8f53eff7b06554bc94e5837d62

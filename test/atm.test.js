@@ -45,7 +45,11 @@ test("login and register are separate pages", async () => {
   const register = await get("/register");
   const account = await get("/account");
   for (const page of [login, register, account]) assert.equal(page.status, 200);
+<<<<<<< HEAD
   assert.match(login.html, /Log-in<\/h1>/);
+=======
+  assert.match(login.html, /Log in<\/h1>/);
+>>>>>>> 71f3593e585d7c8f53eff7b06554bc94e5837d62
   assert.doesNotMatch(login.html, /id="email"/);
   assert.match(register.html, /Create an account<\/h1>/);
   assert.doesNotMatch(register.html, /id="account"/);
@@ -74,6 +78,21 @@ test("register: validation errors", async () => {
   }
 });
 
+<<<<<<< HEAD
+=======
+test("register: email must have @, a domain and a real ending", async () => {
+  for (const email of ["nope", "a@b", "a@gmail", "a@gmail.", "a@gmail.c", "a@b..com", "a b@c.com", "@x.com", "a@.com"]) {
+    const r = await call("/customers", { method: "POST", body: { name: "A", email, pin: "1234" } });
+    assert.equal(r.status, 400, email);
+    assert.match(r.body.error.message, /Email must be a valid address/);
+  }
+  for (const email of ["a@b.co", "first.last+tag@mail.example.co.za", "A@Gmail.COM"]) {
+    const r = await call("/customers", { method: "POST", body: { name: "A", email, pin: "1234" } });
+    assert.equal(r.status, 201, email);
+  }
+});
+
+>>>>>>> 71f3593e585d7c8f53eff7b06554bc94e5837d62
 test("register: duplicate email is rejected, ignoring case", async () => {
   await call("/customers", { method: "POST", body: { name: "A", email: "Dup@x.io", pin: "1234" } });
   const r = await call("/customers", { method: "POST", body: { name: "B", email: "dup@X.io", pin: "2222" } });
@@ -180,6 +199,7 @@ test("failed PIN on a transaction counts toward lockout", async () => {
 test("unknown route is 404", async () => {
   assert.equal((await call("/nope")).status, 404);
 });
+<<<<<<< HEAD
 
 test("register: invalid email gets its own message", async () => {
   for (const email of ["nope", "a@b", "a b@c.io", 42, undefined]) {
@@ -200,3 +220,5 @@ test("deposit and withdraw above the maximum get a clear message", async () => {
   assert.equal(wd.status, 400);
   assert.match(wd.body.error.message, /maximum amount allowed per withdrawal/);
 });
+=======
+>>>>>>> 71f3593e585d7c8f53eff7b06554bc94e5837d62
